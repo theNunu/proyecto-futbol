@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Admin\FootballManagment\Requests;
 
 use App\Traits\ApiResponse;
 use Illuminate\Foundation\Http\FormRequest;

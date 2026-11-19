@@ -1,10 +1,12 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace  App\Admin\FootballManagment\Controllers;
 
+use App\Admin\FootballManagment\Requests\StorePhaseRequest;
+use App\Admin\FootballManagment\Services\PhaseService;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\StorePhaseRequest;
-use App\Services\PhaseService;
+// use App\Http\Requests\StorePhaseRequest;
+// use App\Services\PhaseService;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\JsonResponse;
 

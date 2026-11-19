@@ -3,6 +3,7 @@
 use App\Admin\AdministrativeManagement\Controllers\BannersController;
 use App\Admin\AdministrativeManagement\Controllers\NewsController;
 use App\Admin\FootballManagment\Controllers\MatchGameController;
+use App\Admin\FootballManagment\Controllers\PhaseController;
 use App\Admin\FootballManagment\Controllers\PlayerController;
 use App\Admin\FootballManagment\Controllers\SeasonController;
 use App\Admin\FootballManagment\Controllers\TeamController;
@@ -18,7 +19,7 @@ use App\Http\Controllers\Api\CatalogController;
 use App\Http\Controllers\Api\FileController;
 use App\Http\Controllers\Api\MenuController;
 use App\Http\Controllers\Api\ModuleController;
-use App\Http\Controllers\Api\PhaseController;
+
 // use App\Http\Controllers\Api\TournamentTeamController;
 use Illuminate\Support\Facades\Route;
 
