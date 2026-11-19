@@ -11,11 +11,19 @@ class PhaseRepository
 
     public function getAll()
     {
-        return Tournament::with('phases')->get();
+        return Phase::select(
+            'phase_id',
+            'name',
+            'order',
+            'has_extra_time',
+            'has_penalties',
+            "tournament_id"
+        )->get();
+        // return Tournament::with('phases')->get();
     }
     public function getByTournament(int $tournamentId): Collection
     {
-        return Phase::where('tournament_id', $tournamentId)->orderBy('order','asc')->orderBy('name','asc')->get();
+        return Phase::where('tournament_id', $tournamentId)->orderBy('order', 'asc')->orderBy('name', 'asc')->get();
     }
 
     public function findById(int $phaseId): ?Phase
@@ -23,7 +31,7 @@ class PhaseRepository
         return Phase::find($phaseId);
     }
 
-    
+
 
     public function create(array $data): Phase
     {

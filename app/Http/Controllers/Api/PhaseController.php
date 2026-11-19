@@ -18,8 +18,8 @@ class PhaseController extends Controller
     public function index(): JsonResponse
     {
         try {
-            $tournaments = $this->service->getAll();
-            return $this->respondOk($tournaments);
+            $phases = $this->service->getAll();
+            return $this->respondOk($phases, "Fases obtenidas correctamente. ");
         } catch (\Exception $e) {
             return $this->parseException($e);
         }

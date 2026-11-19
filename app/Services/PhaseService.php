@@ -15,23 +15,10 @@ class PhaseService
     }
     public function getAll()
     {
-        $tournaments = $this->repository->getAll();
-        return $tournaments->map(function ($t) {
-            return [
-                'tournament_id' => $t->tournament_id,
-                'phases' => $t->name,
-                'season' => $t->season,
-                'phase' => $t->phases->map(function ($p) {
-                    return [
-                        'phase_id' => $p->phase_id,
-                        'name' => $p->name,
-                        "order" => $p->order,
-                        "has_extra_time" => $p->has_extra_time,
-                        "has_penalties" => $p->has_penalties
-                    ];
-                })
-            ];
-        });
+        $phases = $this->repository->getAll();
+
+
+        return $phases;
     }
 
     public function getPhasesByTournamentId($tournamentId)
