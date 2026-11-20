@@ -2,6 +2,7 @@
 
 namespace App\Admin\FootballManagment\Services;
 
+use App\Admin\FootballManagment\DTOs\GetPhaseFilterDTO;
 use App\Admin\FootballManagment\Repository\PhaseRepository;
 use App\Models\Phase;
 use App\Models\Tournament;
@@ -13,9 +14,9 @@ class PhaseService
         private PhaseRepository $repository
     ) {
     }
-    public function getAll()
+    public function getAll(GetPhaseFilterDTO $filters)
     {
-        $phases = $this->repository->getAll();
+        $phases = $this->repository->getAll($filters);
 
 
         return $phases;

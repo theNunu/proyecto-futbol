@@ -2,6 +2,7 @@
 
 namespace App\Admin\FootballManagment\Repository;
 
+use App\Admin\FootballManagment\DTOs\GetPhaseFilterDTO;
 use App\Models\Phase;
 use App\Models\Tournament;
 use Illuminate\Database\Eloquent\Collection;
@@ -9,7 +10,7 @@ use Illuminate\Database\Eloquent\Collection;
 class PhaseRepository
 {
 
-    public function getAll()
+    public function getAll(GetPhaseFilterDTO $filters)
     {
         return Phase::select(
             'phase_id',
@@ -18,7 +19,12 @@ class PhaseRepository
             'has_extra_time',
             'has_penalties',
             "tournament_id"
-        )->get();
+        )->when($filters->tournamentId, function ($query, $tournamentId) {
+            $query->where('tournament_id', $tournamentId);
+        })
+            ->when($filters->name, function ($query, $name) {
+                $query->where('name', 'LIKE', '%' . $name . '%');
+            })->get();
         // return Tournament::with('phases')->get();
     }
     public function getByTournament(int $tournamentId): Collection

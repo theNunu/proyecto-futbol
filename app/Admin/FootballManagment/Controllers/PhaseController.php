@@ -2,13 +2,14 @@
 
 namespace  App\Admin\FootballManagment\Controllers;
 
+use App\Admin\FootballManagment\DTOs\GetPhaseFilterDTO;
+use App\Admin\FootballManagment\Requests\FilterPhaseRequest;
 use App\Admin\FootballManagment\Requests\StorePhaseRequest;
 use App\Admin\FootballManagment\Services\PhaseService;
 use App\Http\Controllers\Controller;
-// use App\Http\Requests\StorePhaseRequest;
-// use App\Services\PhaseService;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\JsonResponse;
+
 
 class PhaseController extends Controller
 {
@@ -17,10 +18,12 @@ class PhaseController extends Controller
     ) {
     }
 
-    public function index(): JsonResponse
+    public function index(FilterPhaseRequest $request): JsonResponse
     {
         try {
-            $phases = $this->service->getAll();
+            $filters = GetPhaseFilterDTO::fromArray($request->validated());
+
+            $phases = $this->service->getAll($filters );
             return $this->respondOk($phases, "Fases obtenidas correctamente. ");
         } catch (\Exception $e) {
             return $this->parseException($e);
