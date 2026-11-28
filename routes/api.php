@@ -5,6 +5,7 @@ use App\Admin\AdministrativeManagement\Controllers\NewsController;
 use App\Admin\FootballManagment\Controllers\MatchGameController;
 use App\Admin\FootballManagment\Controllers\PhaseController;
 use App\Admin\FootballManagment\Controllers\PlayerController;
+use App\Admin\FootballManagment\Controllers\RosterController;
 use App\Admin\FootballManagment\Controllers\SeasonController;
 use App\Admin\FootballManagment\Controllers\TeamController;
 use App\Admin\FootballManagment\Controllers\TournamentController;
@@ -166,6 +167,13 @@ Route::prefix('players')->group(function () {
     Route::put('{player_id}', [PlayerController::class, 'update']);
     Route::delete('{player_id}', [PlayerController::class, 'destroy']);
 });
+
+Route::prefix('rosters')->group(function () {
+    // Route::get('', [PlayerController::class, 'index']);
+    // Route::get('{player_id}', [PlayerController::class, 'getById']);
+    Route::post('', [RosterController::class, 'store']);
+});
+
 
 // 1. Endpoint Único para subir CUALQUIER archivo (Fotos, Videos, PDFs)
 Route::prefix('files')->group(function () {

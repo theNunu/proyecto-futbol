@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class GameMatch extends Model
 {
@@ -60,6 +61,15 @@ class GameMatch extends Model
         return $this->belongsTo(
             Team::class,
             'winner_team_id'
+        );
+    }
+
+    public function rosters(): HasMany //Convocatoria
+    {
+        return $this->hasMany(
+            Roster::class,
+            'match_id',
+            'roster_id'
         );
     }
 

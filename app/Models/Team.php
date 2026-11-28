@@ -54,4 +54,13 @@ class Team extends Model
     {
         return $this->hasMany(GameMatch::class, 'away_team_id');
     }
+
+        public function rosters(): HasMany //Convocatoria
+    {
+        return $this->hasMany(
+            Roster::class,
+            'team_id',
+            'team_id'
+        );
+    }
 }
