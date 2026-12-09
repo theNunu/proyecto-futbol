@@ -23,8 +23,10 @@ class StoreTournamentTeamRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'tournament_id' => 'required|exists:tournaments,tournament_id',
-            'team_id' => 'required|exists:teams,team_id',
+            'tournament_id' => 'required',
+            // 'team_id' => 'required|exists:teams,team_id',
+            'team_ids' => 'required|array',
+            'team_ids.*' => 'integer',
         ];
     }
 

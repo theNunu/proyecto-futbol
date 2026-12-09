@@ -20,14 +20,24 @@ class RosterService
         return $this->repository->getAll($request);
     }
 
-    public function getById(string $playerId)
+    public function getById(int $rosterId)
     {
-        $player = $this->repository->findById($playerId);
-        if (!$player) {
-            throw new NotFoundHttpException('Jugador no encontrado.');
-        }
 
-        return $player;
+
+        $roster = Roster::where('team_id', $rosterId)->first();
+
+        if (!$roster) {
+            throw new NotFoundHttpException('Convocatoria no encontrado.');
+        } //CREAO QUE LA VOY A BORRAR
+
+        return $roster->load('teams');
+
+        // $player = $this->repository->findById($playerId);
+        // if (!$player) {
+        //     throw new NotFoundHttpException('Jugador no encontrado.');
+        // }
+
+        // return $player;
     }
 
     public function store(array $data)

@@ -26,16 +26,16 @@ class RosterController extends Controller
     //     }
     // }
 
-    // public function getById(string $player_id): JsonResponse
-    // {
-    //     try {
-    //         $player = $this->rosterService->getById($player_id);
+    public function getById(int $roster_id): JsonResponse
+    {
+        try {
+            $player = $this->rosterService->getById($roster_id);
 
-    //         return $this->respondOk($player, 'Jugador encontrado exitosamente');
-    //     } catch (\Exception $e) {
-    //         return $this->parseException($e);
-    //     }
-    // }
+            return $this->respondOk($player, 'Jugador encontrado exitosamente');
+        } catch (\Exception $e) {
+            return $this->parseException($e);
+        }
+    }
 
     public function store(StoreRosterRequest $request): JsonResponse
     {

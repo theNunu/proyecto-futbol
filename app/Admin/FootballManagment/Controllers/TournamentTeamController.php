@@ -48,8 +48,8 @@ class TournamentTeamController extends Controller
     public function store(StoreTournamentTeamRequest $request): JsonResponse {
         // dd('cxv');
         try {
-            $tournamentTeam = $this->service->addTeam($request->validated());
-            return $this->respondOk($tournamentTeam);
+            $tournamentTeam = $this->service->addTeams($request->validated());
+            return $this->respondOk($tournamentTeam, "Equipos asigandos al Torneo correctamente");
         } catch (\Exception $e) {
             return $this->parseException($e);
         }

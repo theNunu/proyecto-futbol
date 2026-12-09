@@ -168,7 +168,7 @@ Route::prefix('players')->group(function () {
     Route::delete('{player_id}', [PlayerController::class, 'destroy']);
 });
 
-Route::prefix('rosters')->group(function () {
+Route::prefix('rosters')->group(function () { //convocatoria
     // Route::get('', [PlayerController::class, 'index']);
     // Route::get('{player_id}', [PlayerController::class, 'getById']);
     Route::post('', [RosterController::class, 'store']);
