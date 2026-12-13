@@ -5,6 +5,7 @@ namespace App\Admin\FootballManagment\Services;
 use App\Admin\FootballManagment\Repository\MatchRepository;
 use App\Models\GameMatch;
 use App\Models\Phase;
+use App\Models\Roster;
 use App\Models\Tournament;
 // use App\Repositories\MatchRepository;
 use App\Repositories\PhaseRepository;
@@ -23,7 +24,15 @@ class MatchService
     {
 
         $data['status'] = 'scheduled'; // valor por defecto al momento de crear un partido
-        return $this->matchRepository->create($data);
+        // return $this->matchRepository->create($data);
+
+        // 1. Guardas el partido y capturas el objeto recién creado
+        $match = $this->matchRepository->create($data);
+
+        // 2. Guardas la convocatoria usando el ID recién generado ($match->id)
+        $this->storeConvocatoria($match, $data);
+
+        return $match;
     }
 
     public function getById(int $gameMatchId)
@@ -143,5 +152,38 @@ class MatchService
     public function delete(GameMatch $match): void
     {
         $this->matchRepository->delete($match);
+    }
+
+
+
+    private function storeConvocatoria($match, $data) //crear convocatorias automaticamente
+    {
+
+        // Opción A: Si llamas a otro repositorio o modelo directo para crear los registros
+        $registros = [
+            [
+                'match_id' => $match->match_id,
+                'team_id' => $data['home_team_id'],
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'match_id' => $match->match_id,
+                'team_id' => $data['away_team_id'],
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+        ];
+
+        return Roster::insert($registros);
+
+        // Ejemplo llamando a un repositorio de convocatoria:
+        // $this->convocatoriaRepository->insertMany($registros);
+
+        //home_team_id, away_team_id
+        // $data['home_team_id']
+        // $data['away_team_id']
+
+
     }
 }
