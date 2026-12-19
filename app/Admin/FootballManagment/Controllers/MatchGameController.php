@@ -25,6 +25,26 @@ class MatchGameController extends Controller
         );
     }
 
+    public function showRosters(int $matchId): JsonResponse
+    {
+
+        // dd("wazaa", $matchId);
+
+        try {
+            $matchGame = $this->matchService->showRosters($matchId);
+            return $this->respondOk($matchGame, "Partido con convocatorias encontrado exitosamente");
+        } catch (\Exception $e) {
+            return $this->parseException($e);
+        }
+
+
+        // $tournamentId = $request->query('tournament_id');
+
+        // return response()->json(
+        //     $this->matchService->showRosters($tournamentId)
+        // );
+    }
+
     // public function store(
     //     MatchGameRequest $request
     // ): JsonResponse {

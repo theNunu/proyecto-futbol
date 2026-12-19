@@ -5,14 +5,17 @@ namespace App\Admin\FootballManagment\Services;
 use App\Admin\FootballManagment\Repository\MatchRepository;
 use App\Models\GameMatch;
 use App\Models\Phase;
+use App\Models\Player;
 use App\Models\Roster;
+use App\Models\Team;
 use App\Models\Tournament;
-// use App\Repositories\MatchRepository;
 use App\Repositories\PhaseRepository;
 use Illuminate\Database\Eloquent\Collection;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
+
 class MatchService
 {
     public function __construct(
@@ -184,6 +187,105 @@ class MatchService
         // $data['home_team_id']
         // $data['away_team_id']
 
+
+    }
+
+    public function showRosters(int $matchId)
+    {
+
+        // $game = GameMatch::where('match_id', $matchId)->with('awayTeam', 'homeTeam')->first();
+        $game = GameMatch::where('match_id', $matchId)->first();
+
+
+        // dd($game, "equipo estranjero: ", $game->awayTeam, $game->awayTeam->team_id);
+        // return $game;
+
+        $equipoLocal = Team::where('team_id', $game->homeTeam->team_id)->first();
+
+        $equipoExtranjero = Team::where('team_id', $game->awayTeam->team_id)->first();
+
+        $rosterlocal = Roster::where('match_id', $matchId)->where('team_id', $game->homeTeam->team_id)->first();
+
+        $rosterVisitante = Roster::where('match_id', $matchId)->where('team_id', $game->awayTeam->team_id)->first();
+
+        $idslocalPlayers = DB::table('team_players')->where('team_id', $game->homeTeam->team_id)->get();
+
+        $idsVisitantePlayers = DB::table('team_players')->where('team_id', $game->awayTeam->team_id)->get();
+
+        // dd('jugadores local',$idslocalPlayers);
+
+        $playersLocals = [];
+
+        foreach ($idslocalPlayers as $player) {
+            $player = Player::where('player_id', $player->player_id)->first();
+            if ($player) {
+                $playersLocals[] = [
+                    'player_id' => $player->player_id,
+                    'name' => $player->name . ' ' . $player->last_name,
+                    'position' => $player->position,
+                    // Agrega otros campos que necesites
+                ];
+            }
+        }
+
+        $playersVisitantes = [];
+
+        foreach ($idsVisitantePlayers as $player) {
+            $player = Player::where('player_id', $player->player_id)->first();
+            if ($player) {
+                $playersVisitantes[] = [
+                    'player_id' => $player->player_id,
+                    'name' => $player->name . ' ' . $player->last_name,
+                    'position' => $player->position,
+                    // Agrega otros campos que necesites
+                ];
+            }
+        }
+
+        // dd($roster->team_id );
+        // if ($roster->team_id == $game->awayTeam->team_id) {
+
+        // } else {
+
+        // }
+        return [
+            'partido' => $game->only(['match_id', 'tournament_id', 'status']),
+            'convocatoriaLocal' => $rosterlocal->roster_id,
+
+            'equipoLocal' => [
+                'team_id' => $equipoLocal->team_id,
+                'name' => $equipoLocal->name,
+                'short_name' => $equipoLocal->short_name,
+            ],
+
+            "jugadores locales" => $playersLocals,
+
+            'convocatoriaVisitante' => $rosterVisitante->roster_id,
+
+            'equipoVisitante' => [
+                'team_id' => $equipoExtranjero->team_id,
+                'name' => $equipoExtranjero->name,
+                'short_name' => $equipoExtranjero->short_name,
+            ],
+
+            "jugadores visitantes" => $playersVisitantes,
+            // 'total_players' => $players->count(),
+            // 'players' => $players,
+        ];
+
+        // return GameMatch::join('rosters', 'macth_games.match_id', '=', 'rosters.match_id')
+        //     ->join('teams as away_team', 'away_team.team_id', '=', 'macth_games.away_team_id')
+        //     ->join('teams as home_team', 'home_team.team_id', '=', 'macth_games.home_team_id')
+        //     ->where('macth_games.match_id', $matchId)
+        //     ->select(
+        //         'macth_games.*',
+        //         'away_team.name as EquipoVisitante',
+        //         'home_team.name as EquipoLocal'
+        //     )
+        //     ->get();
+
+        //trae 2 match id (2 convocatorias)
+        //las convocatorias se crean automaticamente cuando se creea un partido
 
     }
 }

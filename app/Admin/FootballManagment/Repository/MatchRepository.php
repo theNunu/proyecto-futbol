@@ -68,4 +68,13 @@ class MatchRepository
     {
         $match->delete();
     }
+
+    public function showRosters(int $matchId)
+    {
+        // $tournamentId = $request->query('tournament_id');
+
+        // return response()->json(
+        //     $this->matchService->showRosters($tournamentId)
+        // );
+    }
 }
