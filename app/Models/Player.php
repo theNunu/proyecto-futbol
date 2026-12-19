@@ -39,11 +39,24 @@ class Player extends Model
         parent::boot();
 
         static::creating(function ($model) {
-            if (! $model->player_id) {
+            if (!$model->player_id) {
                 $model->player_id = Str::uuid()->toString();
             }
         });
     }
+
+    public function teams()
+    {
+        return $this->belongsToMany(
+            Team::class,     // Modelo relacionado
+            'team_players', // Nombre de tu tabla pivote
+            'player_id',     // Llave foránea de Player en la pivote
+            'team_id',       // Llave foránea de Team en la pivote
+            'player_id',     // Llave primaria en la tabla players
+            'team_id'        // Llave primaria en la tabla teams
+        );
+    }
+
 
     public function files(): BelongsTo
     {

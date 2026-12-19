@@ -17,13 +17,18 @@ class Team extends Model
         'logo_path'
     ];
 
-    /**
-     * Team has many players
-     */
-    // public function players(): HasMany
-    // {
-    //     return $this->hasMany(Player::class, 'team_id');
-    // }
+    public function players()
+    {
+        return $this->belongsToMany(
+            Player::class,   // Modelo relacionado
+            'team_players',  // Nombre de tu tabla pivote
+            'team_id',       // Llave foránea de Team en la pivote
+            'player_id',     // Llave foránea de Player en la pivote
+            'team_id',       // Llave primaria en la tabla teams
+            'player_id'      // Llave primaria en la tabla players
+        );
+    }
+
 
     /**
      * Team participates in many tournaments
@@ -55,7 +60,7 @@ class Team extends Model
         return $this->hasMany(GameMatch::class, 'away_team_id');
     }
 
-        public function rosters(): HasMany //Convocatoria
+    public function rosters(): HasMany //Convocatoria
     {
         return $this->hasMany(
             Roster::class,
