@@ -241,7 +241,7 @@ class MatchService
                 ];
             }
         }
-
+        // dd("jugadores visitantes", count($playersVisitantes));
         // dd($roster->team_id );
         // if ($roster->team_id == $game->awayTeam->team_id) {
 
@@ -250,6 +250,7 @@ class MatchService
         // }
         return [
             'partido' => $game->only(['match_id', 'tournament_id', 'status']),
+
             'convocatoriaLocal' => $rosterlocal->roster_id,
 
             'equipoLocal' => [
@@ -259,6 +260,7 @@ class MatchService
             ],
 
             "jugadores locales" => $playersLocals,
+            "cantidad_jugadores_locales"=>count($playersLocals),
 
             'convocatoriaVisitante' => $rosterVisitante->roster_id,
 
@@ -269,8 +271,11 @@ class MatchService
             ],
 
             "jugadores visitantes" => $playersVisitantes,
+             "cantidad_jugadores_visitantes"=>count($playersVisitantes),
+             "total_jugadores"=>count($playersLocals)+count($playersVisitantes),
             // 'total_players' => $players->count(),
             // 'players' => $players,
+            "total_convocatorias"=> $this->countConvocatorias($matchId),
         ];
 
         // return GameMatch::join('rosters', 'macth_games.match_id', '=', 'rosters.match_id')
@@ -287,5 +292,11 @@ class MatchService
         //trae 2 match id (2 convocatorias)
         //las convocatorias se crean automaticamente cuando se creea un partido
 
+    }
+
+
+    private function countConvocatorias($matchId)
+    {
+        return Roster::where('match_id', $matchId)->count();
     }
 }
