@@ -6,6 +6,7 @@ use App\Admin\FootballManagment\Requests\StorePlayerRequest;
 use App\Admin\FootballManagment\Requests\StoreRosterRequest;
 use App\Admin\FootballManagment\Requests\UpdatePlayerRequest;
 use App\Admin\FootballManagment\Services\PlayerService;
+use App\Admin\FootballManagment\Services\RosterDetailService;
 use App\Admin\FootballManagment\Services\RosterService;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -13,7 +14,9 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 
 class RosterController extends Controller
 {
-    public function __construct(private RosterService $rosterService) {}
+    public function __construct(private RosterService $rosterService, private RosterDetailService $rosterDetailService)
+    {
+    }
 
     // public function index(Request $request): JsonResponse
     // {
@@ -37,7 +40,7 @@ class RosterController extends Controller
         }
     }
 
-    public function store(StoreRosterRequest $request): JsonResponse
+    public function store(StoreRosterRequest $request): JsonResponse //CREO QU YA NO SE USAESTE ENDPOINT
     {
         try {
             $player = $this->rosterService->store($request->validated());
@@ -69,4 +72,36 @@ class RosterController extends Controller
             return $this->parseException($e);
         }
     }
+
+
+    // FORMULARIO DE CONVOCATORIA DETALLES
+
+    public function showRosters(int $matchId): JsonResponse
+    { //Obtener la información de las dos convocatorias que se crearon automáticamente al registrar el partido,
+        try {
+            $players = $this->rosterDetailService->showRosters($matchId);
+
+            return $this->respondOk($players, 'Convocatorias del partido obtenidas exitosamente');
+        } catch (\Exception $e) {
+            return $this->parseException($e);
+        }
+    }
+
+    public function watchAvailablePlayers(int $rosterId): JsonResponse
+    { //Obtener la información de las dos convocatorias que se crearon automáticamente al registrar el partido,
+        try {
+            $players = $this->rosterDetailService->watchAvailablePlayers($rosterId);
+
+            return $this->respondOk($players, 'Convocatoria del partido obtenido exitosamente');
+        } catch (\Exception $e) {
+            return $this->parseException($e);
+        }
+    }
+
+
+
+
+
+
+
 }
