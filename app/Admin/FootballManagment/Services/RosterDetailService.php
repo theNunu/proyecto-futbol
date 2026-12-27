@@ -149,7 +149,14 @@ class RosterDetailService
             // dd($players, $key, $value);
         }
 
-        return DB::table('roster_players')->insertOrIgnore($playersToAdd);
+        DB::table('roster_players')->insertOrIgnore($playersToAdd);
+
+        // $playersToAdd->toArray()->;
+
+        return [
+            'roster_id'=> $rosterId,
+            'players_added'=> $playersToAdd,
+        ];
 
         // dd('waza', $playersToAdd);
         // dd($rosterId, $players);
