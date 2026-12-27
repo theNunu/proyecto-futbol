@@ -96,8 +96,10 @@ Route::prefix('match-game')->group(function () {
 
 Route::prefix('rosters')->group(function () { // FORMULARIO DE CONVOCATORIA DETALLES
     Route::get('{match_id}', [RosterController::class, 'showRosters']); //Obtener la información de las dos convocatorias que se crearon automáticamente al registrar el partido,
-    Route::get('{roster_id}/available-players', [RosterController::class, 'watchAvailablePlayers']);
-    //Obtener los jugadores que pertenecen al equipo de esa convocatoria y que pueden ser seleccionados para el partido.
+    Route::get('{roster_id}/available-players', [RosterController::class, 'watchAvailablePlayers']);   //Obtener los jugadores que pertenecen al equipo de esa convocatoria y que pueden ser seleccionados para el partido.
+    
+    Route::post('{roster_id}/players', [RosterController::class, 'playersToRosters']); //guardar el detalle de  la convocatoria
+
 });
 
 Route::prefix('catalogs')->group(function () {

@@ -98,6 +98,19 @@ class RosterController extends Controller
         }
     }
 
+    public function playersToRosters(int $rosterId, Request $request): JsonResponse
+    {
+        try {
+            $players = $request->input('players'); // Aquí llega el array de UUIDs
+            // dd($rosterId, $players);
+            $players = $this->rosterDetailService->playersToRosters($rosterId, $players);
+            return $this->respondOk($players, 'Guardar jugaddores a convocatoria exitosamente. ');
+        } catch (\Exception $e) {
+            return $this->parseException($e);
+        }
+    }
+
+
 
 
 

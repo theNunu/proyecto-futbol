@@ -10,6 +10,7 @@ use App\Models\Player;
 use App\Models\Roster;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Illuminate\Support\Facades\DB;
 
 class RosterDetailService
 {
@@ -99,7 +100,7 @@ class RosterDetailService
 
         $players = $this->rosterDetailRepository->getPlayersOfTeam($find->team_id);
 
-        $playersFound = Player::whereIn('player_id',$players->pluck('player_id'))->get();
+        $playersFound = Player::whereIn('player_id', $players->pluck('player_id'))->get();
 
         return [
             'roster_id' => $find->roster_id,
@@ -118,6 +119,41 @@ class RosterDetailService
                 ];
             })->values()->toArray()
         ];
+    }
+
+    public function playersToRosters(int $rosterId, array $players)
+    {
+
+        $roster = $this->rosterDetailRepository->findRoster($rosterId);
+        //  dd($roster, $roster->team_id);
+        // 2. Con nombres genéricos (común en tutoriales)
+
+        $playersToAdd = [];
+        foreach ($players as $key => $value) {
+            $player = Player::where('player_id', $value)->first();
+
+            if (!$player) {
+                throw new NotFoundHttpException('No existe el Jugador. ');
+            } else {
+                $exist = DB::table('team_players')->where('player_id', $value)->where('team_id', $roster->team_id)->first();
+
+                if (!$exist) {
+                    throw new NotFoundHttpException('El jugador no pertenece al equipo de la convocatoria.');
+                }
+                // $value = $player->player_id
+            }
+
+            $playersToAdd[] = [
+                'roster_id' => $rosterId, 'player_id' => $value, 'created_at' => now(), 'updated_at' => now()
+            ];
+            // dd($players, $key, $value);
+        }
+
+        return DB::table('roster_players')->insertOrIgnore($playersToAdd);
+
+        // dd('waza', $playersToAdd);
+        // dd($rosterId, $players);
+        // return "tralalelo";
     }
 
 
