@@ -125,9 +125,27 @@ class RosterDetailService
     {
 
         $roster = $this->rosterDetailRepository->findRoster($rosterId);
+
+        if (!$roster) {
+            throw new NotFoundHttpException('Convocatoria no encontrada. ');
+        }
         //  dd($roster, $roster->team_id);
         // 2. Con nombres genéricos (común en tutoriales)
 
+        $playersToAdd = $this->saveToRoster($rosterId, $players, $roster);
+        // $playersToAdd->toArray()->;
+
+        return [
+            'roster_id' => $rosterId,
+            'players_added' => $playersToAdd,
+        ];
+        // dd('waza', $playersToAdd);
+        // dd($rosterId, $players);
+        // return "tralalelo";
+    }
+
+    private function saveToRoster(int $rosterId, array $players, $roster)
+    {
         $playersToAdd = [];
         foreach ($players as $key => $value) {
             $player = Player::where('player_id', $value)->first();
@@ -144,25 +162,19 @@ class RosterDetailService
             }
 
             $playersToAdd[] = [
-                'roster_id' => $rosterId, 'player_id' => $value, 'created_at' => now(), 'updated_at' => now()
+                'roster_id' => $rosterId,
+                'player_id' => $value,
+                'created_at' => now(),
+                'updated_at' => now()
             ];
             // dd($players, $key, $value);
         }
 
         DB::table('roster_players')->insertOrIgnore($playersToAdd);
 
-        // $playersToAdd->toArray()->;
+        return $playersToAdd;
 
-        return [
-            'roster_id'=> $rosterId,
-            'players_added'=> $playersToAdd,
-        ];
-
-        // dd('waza', $playersToAdd);
-        // dd($rosterId, $players);
-        // return "tralalelo";
     }
-
 
 
 
